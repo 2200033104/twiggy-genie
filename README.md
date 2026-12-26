@@ -94,3 +94,11 @@ data/                   Original supplied dataset
 evaluate.py              25-intent smoke evaluator
 ARCHITECTURE.md         System design and security decisions
 ```
+## Demo Access
+
+1. Open the [https://twiggy-genie-cf49.onrender.com/] (https://2200033104.github.io/twiggy-genie/).
+2. Select **Try demo mode instead** on the login screen.
+3. A temporary evaluation user and bearer token are generated automatically.
+4. Explore restaurants, menus, cart, order preview and simulated ordering.
+
+No shared demo email or password is required. Each demo session receives its own evaluation token.
