@@ -1,4 +1,5 @@
 import os, json, sqlite3, time, uuid, hmac, hashlib, base64, math, re, asyncio
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Optional, Any
 from fastapi import FastAPI, HTTPException, Header, Depends, Request
@@ -377,6 +378,14 @@ try:
     def cancel_order(order_id:str, ctx:Context) -> dict:
         """Cancel an eligible order belonging to the authenticated user."""
         return cancel(order_id,mcp_user(ctx))
-    app.mount('/',mcp.streamable_http_app())
+        mcp_app = mcp.streamable_http_app()
+
+    @asynccontextmanager
+    async def mcp_lifespan(app):
+        async with mcp.session_manager.run():
+            yield
+
+    app.router.lifespan_context = mcp_lifespan
+    app.mount('/', mcp_app)
 except Exception as e:
     print('MCP initialization warning:',e)
