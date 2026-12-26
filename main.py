@@ -435,12 +435,11 @@ try:
     def cancel_order(order_id: str, ctx: Context) -> dict:
         """Cancel an eligible order belonging to the authenticated user."""
         return cancel(order_id, mcp_user(ctx))
-
-    # IMPORTANT: Build the MCP ASGI application at module level.
+        # IMPORTANT: Build the MCP ASGI application at module level.
     mcp_app = mcp.streamable_http_app()
 
     # Use the MCP application's own lifespan for the parent FastAPI app.
-app.router.lifespan_context = mcp_app.router.lifespan_context
+    app.router.lifespan_context = mcp_app.router.lifespan_context
 
     # Mount last so existing FastAPI routes remain accessible.
     # FastMCP's default Streamable HTTP path is /mcp.
@@ -451,4 +450,3 @@ app.router.lifespan_context = mcp_app.router.lifespan_context
 except Exception as e:
     MCP_ENABLED = False
     print('MCP initialization error:', repr(e))
-
