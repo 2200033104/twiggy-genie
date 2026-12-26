@@ -7,6 +7,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from fastapi.middleware.cors import CORSMiddleware
+from mcp.server.transport_security import TransportSecuritySettings
 
 ROOT=Path(__file__).parent
 DATA=ROOT/'data'
@@ -335,6 +336,12 @@ try:
         'Twiggy Genie',
         stateless_http=True,
         json_response=True
+        transport_security=TransportSecuritySettings(
+        allowed_hosts=[
+            "twiggy-genie-cf49.onrender.com",
+            "twiggy-genie-cf49.onrender.com:*"
+        ]
+    )
     )
 
     def mcp_user(ctx):
