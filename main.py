@@ -5,12 +5,22 @@ from fastapi import FastAPI, HTTPException, Header, Depends, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+from fastapi.middleware.cors import CORSMiddleware
 
 ROOT=Path(__file__).parent
 DATA=ROOT/'data'
 DB=os.getenv('DATABASE_PATH', str(ROOT/'twiggy.db'))
 SECRET=os.getenv('APP_SECRET','dev-only-change-me')
 app=FastAPI(title='Twiggy Genie API', version='1.0.0', description='Secure AI food ordering with MCP')
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://2200033104.github.io"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 MCP_ENABLED=False
 app.mount('/static',StaticFiles(directory=ROOT/'static'),name='static')
 
