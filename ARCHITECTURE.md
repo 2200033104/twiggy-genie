@@ -1,5 +1,43 @@
 # Architecture — Twiggy Genie
 
+
+## System Architecture Diagram
+
+```mermaid
+flowchart TD
+    U["User"] --> W["Web Client<br/>HTML · CSS · JavaScript"]
+    U --> AI["External AI Client"]
+
+    W --> API["FastAPI Commerce API"]
+    AI --> MCP["MCP Server<br/>FastMCP · Streamable HTTP"]
+    MCP --> AUTH["Bearer Token Authentication"]
+    AUTH --> API
+
+    API --> PROFILE["User Profile & Preferences"]
+    API --> REST["Restaurant & Menu Service"]
+    API --> CART["Cart & Order Service"]
+    API --> SAFE["Dietary & Allergen Validation"]
+
+    PROFILE --> DB[("SQLite Database")]
+    CART --> DB
+    SAFE --> CART
+
+    REST --> DATA[("Restaurant & Dish Data<br/>120 Restaurants · 3,000 Dishes")]
+    
+    CART --> PREVIEW["Order Preview"]
+    PREVIEW --> CONFIRM{"Explicit User Confirmation"}
+    CONFIRM -->|Yes| PLACE["Place Order"]
+    CONFIRM -->|No| EDIT["Modify Cart"]
+    EDIT --> CART
+
+    PLACE --> TRACK["Order Tracking<br/>Simulated Status"]
+    TRACK --> DB
+
+    W --> GENIE["Genie Chat Workflow<br/>Deterministic & Rule-Based"]
+    GENIE --> API
+```
+
+
 ## Components
 
 - **Web client:** static responsive application served by FastAPI. It handles signup, discovery, menus, chat, cart preview and order history.
