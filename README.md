@@ -96,7 +96,7 @@ ARCHITECTURE.md         System design and security decisions
 ```
 ## Demo Access
 
-1. Open the [https://twiggy-genie-cf49.onrender.com/] (https://2200033104.github.io/twiggy-genie/).
+1. Open the [https://twiggy-genie-cf49.onrender.com/].
 2. Select **Try demo mode instead** on the login screen.
 3. A temporary evaluation user and bearer token are generated automatically.
 4. Explore restaurants, menus, cart, order preview and simulated ordering.
