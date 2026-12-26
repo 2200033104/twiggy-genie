@@ -439,13 +439,8 @@ try:
     # IMPORTANT: Build the MCP ASGI application at module level.
     mcp_app = mcp.streamable_http_app()
 
-    # Start the MCP session manager with the parent FastAPI lifespan.
-    @asynccontextmanager
-    async def mcp_lifespan(app):
-        async with mcp.session_manager.run():
-            yield
-
-    app.router.lifespan_context = mcp_lifespan
+    # Use the MCP application's own lifespan for the parent FastAPI app.
+app.router.lifespan_context = mcp_app.router.lifespan_context
 
     # Mount last so existing FastAPI routes remain accessible.
     # FastMCP's default Streamable HTTP path is /mcp.
