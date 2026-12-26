@@ -331,11 +331,10 @@ def chat(body:ChatIn,u=Depends(current_user)): return agent_reply(body.message,u
 # MCP remote endpoint. FastMCP validates schemas and exposes Streamable HTTP.
 try:
     from mcp.server.fastmcp import FastMCP, Context
-
     mcp = FastMCP(
         'Twiggy Genie',
         stateless_http=True,
-        json_response=True
+        json_response=True,
         transport_security=TransportSecuritySettings(
         allowed_hosts=[
             "twiggy-genie-cf49.onrender.com",
@@ -343,7 +342,6 @@ try:
         ]
     )
     )
-
     def mcp_user(ctx):
         req = ctx.request_context.request
         auth = req.headers.get('authorization', '')
