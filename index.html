@@ -1,0 +1,329 @@
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10121b">
+
+  <title>Twiggy Genie — Food, your way</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="./static/style.css">
+</head>
+
+<body>
+
+  <div class="shell">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">✳</span>
+        <span>twiggy<span class="brand-light">genie</span></span>
+      </div>
+
+      <div class="side-label">WORKSPACE</div>
+
+      <button class="nav active" data-tab="discover"><span>⌕</span> Discover</button>
+      <button class="nav" data-tab="orders"><span>▤</span> Your orders</button>
+      <button class="nav" data-tab="profile"><span>◉</span> Food profile</button>
+
+      <div class="side-bottom">
+        <div class="safety-card">
+          <div class="safety-icon">✓</div>
+          <div>
+            <b>Safety first</b>
+            <small>Your food rules are checked before every order.</small>
+          </div>
+        </div>
+
+        <div class="user-mini">
+          <div class="avatar">G</div>
+          <div>
+            <b id="side-name">Guest diner</b>
+            <small id="side-city">Bengaluru</small>
+          </div>
+          <button id="logout" title="Log out">↗</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">YOUR PERSONAL FOOD ASSISTANT</div>
+          <h1 id="page-title">Good food. Zero guesswork.</h1>
+        </div>
+
+        <div class="top-actions">
+          <span class="live-dot">● LIVE MENU</span>
+          <button class="cart-pill" id="cart-open">Bag <span id="cart-count">0</span></button>
+        </div>
+      </header>
+
+      <section id="discover-view" class="view">
+
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="hero-tag">✦ YOUR CRAVINGS, DECODED</div>
+
+            <h2>Tell Genie what<br>you're <em>craving.</em></h2>
+
+            <p>Real menus. Your dietary rules. A little bit of magic.</p>
+
+            <div class="hero-pills">
+              <span>✓ Allergy-aware</span>
+              <span>✓ Budget-smart</span>
+              <span>✓ You approve every order</span>
+            </div>
+          </div>
+
+          <div class="hero-art">
+            <div class="plate plate-one">🥗</div>
+            <div class="plate plate-two">🥘</div>
+            <div class="spark s1">✦</div>
+            <div class="spark s2">✧</div>
+            <div class="art-caption">GOOD FOOD<br>GOOD MOOD.</div>
+          </div>
+        </div>
+
+        <div class="content-grid">
+
+          <div class="left-column">
+
+            <div class="section-head">
+              <div>
+                <div class="eyebrow">LET'S GET SPECIFIC</div>
+                <h3>Explore the menu</h3>
+              </div>
+
+              <span class="muted" id="result-count">120 restaurants · 3,000 dishes</span>
+            </div>
+
+            <div class="filters">
+              <input id="search-input" placeholder="Search dosa, biryani, pizza...">
+
+              <select id="cuisine-filter">
+                <option value="">All cuisines</option>
+                <option>South Indian</option>
+                <option>North Indian</option>
+                <option>Chinese</option>
+                <option>Italian</option>
+                <option>Fast Food</option>
+              </select>
+
+              <button class="filter-chip active" id="veg-filter">♧ Veg-friendly</button>
+            </div>
+
+            <div id="restaurant-list" class="restaurant-list">
+              <div class="loading">Loading your local menu…</div>
+            </div>
+
+          </div>
+
+          <aside class="genie-panel">
+
+            <div class="genie-head">
+              <div class="genie-avatar">✳</div>
+
+              <div>
+                <b>Genie</b>
+                <small><span class="online-dot"></span> Ready when you are</small>
+              </div>
+
+              <span class="ai-label">AI ASSISTANT</span>
+            </div>
+
+            <div class="chat-context">
+              I know your food profile and check every suggestion against it.
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+              <div class="message genie-message">
+                <div class="bubble">
+                  Hey there! 👋 I'm Genie. Tell me what sounds good and I'll find something that fits your food rules.
+                </div>
+                <span class="time">JUST NOW</span>
+              </div>
+            </div>
+
+            <div class="suggestions">
+              <button data-prompt="Something spicy under ₹300 in 30 minutes">🌶 Spicy under ₹300</button>
+              <button data-prompt="Find me a light lunch">🥗 Light lunch</button>
+              <button data-prompt="Show my cart">🛍 My cart</button>
+            </div>
+
+            <form id="chat-form" class="chat-input">
+              <input id="chat-text" placeholder="Ask Genie anything…" autocomplete="off">
+              <button aria-label="Send">↑</button>
+            </form>
+
+            <div class="chat-foot">
+              GENIE CAN MAKE MISTAKES. YOU ALWAYS CONFIRM THE ORDER.
+            </div>
+
+          </aside>
+        </div>
+      </section>
+
+      <section id="orders-view" class="view hidden">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">YOUR FOOD JOURNEY</div>
+            <h3>Order history</h3>
+          </div>
+        </div>
+
+        <div id="orders-list" class="orders-list"></div>
+      </section>
+
+      <section id="profile-view" class="view hidden">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">PERSONALIZE YOUR EXPERIENCE</div>
+            <h3>Your food profile</h3>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <form id="profile-form" class="profile-form">
+
+            <label>Delivery city
+              <select id="profile-city">
+                <option>Bengaluru</option>
+                <option>Mumbai</option>
+                <option>Delhi</option>
+                <option>Hyderabad</option>
+                <option>Chennai</option>
+                <option>Pune</option>
+              </select>
+            </label>
+
+            <label>Diet preference
+              <select id="profile-diet">
+                <option value="veg">Vegetarian</option>
+                <option value="jain">Jain</option>
+                <option value="eggetarian">Eggetarian</option>
+                <option value="nonveg">Non-vegetarian</option>
+              </select>
+            </label>
+
+            <label>Allergens <small>comma separated</small>
+              <input id="profile-allergens" placeholder="peanut, dairy, shellfish">
+            </label>
+
+            <label>Default budget (₹)
+              <input id="profile-budget" type="number" min="1" value="500">
+            </label>
+
+            <label class="full">Delivery address
+              <input id="profile-address" placeholder="House / street / area">
+            </label>
+
+            <button class="primary-btn">Save food profile</button>
+          </form>
+        </div>
+      </section>
+
+      <footer>
+        TWIGGY GENIE <span>·</span> BUILT FOR INDIA AI OPEN 2026 <span>·</span> FOOD WITH GUARDRAILS
+      </footer>
+
+    </main>
+  </div>
+
+  <div id="cart-drawer" class="drawer-backdrop hidden">
+    <div class="drawer">
+
+      <div class="drawer-head">
+        <div>
+          <div class="eyebrow">READY WHEN YOU ARE</div>
+          <h3>Your bag</h3>
+        </div>
+        <button id="cart-close" class="close">×</button>
+      </div>
+
+      <div id="drawer-items"></div>
+      <div id="drawer-total" class="drawer-total"></div>
+      <div id="confirm-area"></div>
+
+    </div>
+  </div>
+
+  <div id="auth-modal" class="modal-backdrop">
+    <div class="auth-card">
+
+      <div class="brand auth-brand">
+        <span class="brand-mark">✳</span>
+        <span>twiggy<span class="brand-light">genie</span></span>
+      </div>
+
+      <div class="eyebrow">A BETTER WAY TO ORDER</div>
+      <h2>Let's get you<br><em>something good.</em></h2>
+
+      <p>Set up your food profile so Genie can make safer, smarter picks.</p>
+
+      <form id="auth-form">
+
+        <label>Email
+          <input id="auth-email" type="email" placeholder="you@example.com" required>
+        </label>
+
+        <label>Password
+          <input id="auth-password" type="password" minlength="6" placeholder="At least 6 characters" required>
+        </label>
+
+        <div class="auth-row">
+          <label>City
+            <select id="auth-city">
+              <option>Bengaluru</option>
+              <option>Mumbai</option>
+              <option>Delhi</option>
+              <option>Hyderabad</option>
+              <option>Chennai</option>
+              <option>Pune</option>
+            </select>
+          </label>
+
+          <label>Diet
+            <select id="auth-diet">
+              <option value="veg">Vegetarian</option>
+              <option value="jain">Jain</option>
+              <option value="eggetarian">Eggetarian</option>
+              <option value="nonveg">Non-vegetarian</option>
+            </select>
+          </label>
+        </div>
+
+        <label>Allergens <small>optional, comma separated</small>
+          <input id="auth-allergens" placeholder="peanut, dairy">
+        </label>
+
+        <button class="primary-btn" id="auth-submit">Create my food profile</button>
+
+      </form>
+
+      <button id="auth-mode-toggle" class="text-btn">Already have an account? Log in</button>
+      <button id="demo-login" class="text-btn">Try demo mode instead</button>
+
+      <div id="auth-error" class="error"></div>
+
+      <small class="auth-note">Your food preferences are used for safety filtering.</small>
+
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Main JavaScript -->
+  <script src="./static/app.js"></script>
+
+</body>
+</html>
+```
